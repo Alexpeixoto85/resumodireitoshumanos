@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direitos Humanos: Resumo Completo e Busca</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9fc;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        h1 {
+            margin-top: 0;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        #searchInput {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        
+        #searchInput:focus {
+            outline: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .search-info {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .highlight {
+            background-color: #ffeb3b;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        h2 {
+            color: #1e3c72;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            padding-top: 10px;
+        }
+        
+        h3 {
+            color: #2a5298;
+            margin-top: 25px;
+            padding-left: 10px;
+            border-left: 4px solid #2a5298;
+        }
+        
+        .content-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .content-section.hidden {
+            display: none;
+        }
+        
+        .content-section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .convention-card {
+            background-color: #f0f7ff;
+            border-left: 4px solid #2a5298;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .convention-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .system-card {
+            background-color: #f9f0ff;
+            border-left: 4px solid #6a1b9a;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .system-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .document-card {
+            background-color: #fff0f5;
+            border-left: 4px solid #c2185b;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .document-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .keyword-tag {
+            display: inline-block;
+            background-color: #e3f2fd;
+            color: #1565c0;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .keyword-tag:hover {
+            background-color: #bbdefb;
+            transform: scale(1.05);
+        }
+        
+        .result-count {
+            background-color: #2a5298;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 18px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .reset-search {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .reset-search:hover {
+            background-color: #545b62;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .content-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Direitos Humanos: Resumo Completo</h1>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Digite uma palavra-chave para buscar (ex: convenção, sistema, direitos, tortura, criança...)">
+            <div class="search-info">
+                <p>Palavras-chave sugeridas: 
+                    <span class="keyword-tag" data-keyword="convenção">convenção</span>
+                    <span class="keyword-tag" data-keyword="sistema">sistema</span>
+                    <span class="keyword-tag" data-keyword="direitos">direitos</span>
+                    <span class="keyword-tag" data-keyword="tortura">tortura</span>
+                    <span class="keyword-tag" data-keyword="criança">criança</span>
+                    <span class="keyword-tag" data-keyword="mulher">mulher</span>
+                    <span class="keyword-tag" data-keyword="discriminação">discriminação</span>
+                    <span class="keyword-tag" data-keyword="interamericano">interamericano</span>
+                </p>
+            </div>
+        </div>
+    </header>
+    
+    <div id="searchResults"></div>
+    
+    <main id="contentContainer">
+        <!-- Conteúdo será preenchido pelo JavaScript -->
+    </main>
+
+    <script>
+        // Dados do resumo baseados nos três arquivos
+        const contentData = [
+            {
+                id: "sistema-global",
+                title: "SISTEMA GLOBAL DE DIREITOS HUMANOS",
+                content: `
+                    <div class="system-card">
+                        <h3>Carta das Nações Unidas (1945)</h3>
+                        <p>Tratado fundador da ONU que estabelece os princípios básicos das relações internacionais modernas, especialmente em relação à paz, segurança, desenvolvimento e direitos humanos.</p>
+                        <p><strong>Artigo 1º:</strong> Reconhece que um dos propósitos principais da ONU é promover e encorajar o respeito aos direitos humanos e às liberdades fundamentais para todos, sem distinção.</p>
+                        <p><strong>Órgãos principais:</strong> Assembleia Geral, Conselho de Segurança, Conselho Econômico e Social (ECOSOC).</p>
+                        <div class="keyword-tag">ONU</div>
+                        <div class="keyword-tag">Carta</div>
+                        <div class="keyword-tag">fundador</div>
+                    </div>
+                    
+                    <div class="document-card">
+                        <h3>Declaração Universal dos Direitos Humanos (DUDH - 1948)</h3>
+                        <p>Primeiro documento global de direitos humanos, com 30 artigos que abrangem direitos civis, políticos, econômicos, sociais e culturais.</p>
+                        <p><strong>Direitos de Primeira Dimensão (art. 1-21):</strong> Direitos civis e políticos (vida, liberdade, segurança, igualdade perante a lei, presunção de inocência, liberdade de pensamento).</p>
+                        <p><strong>Direitos de Segunda Dimensão (art. 22-27):</strong> Direitos econômicos, sociais e culturais (seguridade social, trabalho, padrão de vida adequado, educação).</p>
+                        <p><strong>Natureza jurídica:</strong> Debate entre corrente não vinculante e corrente vinculante (mais aceita - integra direito costumeiro internacional).</p>
+                        <div class="keyword-tag">DUDH</div>
+                        <div class="keyword-tag">Declaração</div>
+                        <div class="keyword-tag">Universal</div>
+                        <div class="keyword-tag">1948</div>
+                    </div>
+                    
+                    <div class="document-card">
+                        <h3>Pactos de 1966</h3>
+                        <p>Complementam a DUDH, oferecendo compromisso legal vinculante para os Estados que os ratificam. Formam com a DUDH a base do "International Bill of Rights".</p>
+                        
+                        <h4>Pacto Internacional sobre Direitos Civis e Políticos (PIDCP)</h4>
+                        <p>Foca em direitos de primeira dimensão (aplicação imediata). Direitos garantidos: vida, proibição da tortura, liberdade e segurança pessoal, devido processo legal, liberdade de expressão, privacidade, participação política.</p>
+                        <p><strong>Órgão de fiscalização:</strong> Comitê de Direitos Humanos.</p>
+                        
+                        <h4>Pacto Internacional sobre Direitos Econômicos, Sociais e Culturais (PIDESC)</h4>
+                        <p>Cobre direitos de segunda dimensão (aplicação progressiva). Direitos protegidos: trabalho, proteção social, saúde, educação, participação cultural.</p>
+                        <p><strong>Órgão de fiscalização:</strong> Comitê de Direitos Econômicos, Sociais e Culturais.</p>
+                        <div class="keyword-tag">Pactos</div>
+                        <div class="keyword-tag">1966</div>
+                        <div class="keyword-tag">PIDCP</div>
+                        <div class="keyword-tag">PIDESC</div>
+                    </div>
+                `
+            },
+            {
+                id: "convencoes-internacionais",
+                title: "CONVENÇÕES INTERNACIONAIS ADOTADAS PELO BRASIL",
+                content: `
+                    <div class="convention-card">
+                        <h3>Convenção Internacional sobre a Eliminação de Todas as Formas de Discriminação Racial</h3>
+                        <p>Objetiva eliminar a discriminação racial, condenando qualquer doutrina de superioridade baseada em diferenças raciais.</p>
+                        <p><strong>Definição:</strong> Discriminação racial como qualquer distinção, exclusão, restrição ou preferência baseada em raça, cor, descendência ou origem nacional ou étnica.</p>
+                        <p><strong>Órgão de fiscalização:</strong> Comitê para a Eliminação da Discriminação Racial.</p>
+                        <div class="keyword-tag">discriminação</div>
+                        <div class="keyword-tag">racial</div>
+                        <div class="keyword-tag">eliminação</div>
+                    </div>
+                    
+                    <div class="convention-card">
+                        <h3>Convenção sobre a Eliminação de Todas as Formas de Discriminação contra a Mulher</h3>
+                        <p>Reafirma igualdade de direitos entre homens e mulheres.</p>
+                        <p><strong>Definição:</strong> Discriminação contra a mulher como qualquer ato que tenha direta ou indiretamente o objetivo de cercear os direitos humanos da mulher.</p>
+                        <p><strong>Órgão de fiscalização:</strong> Comitê para a Eliminação da Discriminação contra a Mulher.</p>
+                        <p><strong>Protocolo Facultativo:</strong> Permite petições individuais.</p>
+                        <div class="keyword-tag">mulher</div>
+                        <div class="keyword-tag">discriminação</div>
+                        <div class="keyword-tag">igualdade</div>
+                    </div>
+                    
+                    <div class="convention-card">
+                        <h3>Convenção contra a Tortura e outros Tratamentos ou Penas Cruéis, Desumanos ou Degradantes</h3>
+                        <p>Define tortura e a classifica como crime contra a ordem internacional.</p>
+                        <p><strong>Obrigações dos Estados:</strong> Prevenir, punir e tipificar a tortura como crime (incluindo tentativa, cumplicidade e participação).</p>
+                        <p><strong>Órgão de fiscalização:</strong> Comitê contra a Tortura.</p>
+                        <p><strong>Protocolo Adicional:</strong> Estabelece sistema de visitas regulares a locais de privação de liberdade.</p>
+                        <div class="keyword-tag">tortura</div>
+                        <div class="keyword-tag">crime</div>
+                        <div class="keyword-tag">desumano</div>
+                    </div>
+                    
+                    <div class="convention-card">
+                        <h3>Convenção sobre os Direitos da Criança</h3>
+                        <p>Garante desenvolvimento pleno e harmônico da personalidade das crianças, privilegiando o interesse da criança.</p>
+                        <p><strong>Reconhece a criança como sujeito de direitos:</strong> Direito à vida, nome, nacionalidade, convivência familiar, saúde, educação, lazer, cultura, proteção contra trabalho infantil.</p>
+                        <p><strong>Órgão de fiscalização:</strong> Comitê para os Direitos da Criança.</p>
+                        <p><strong>Protocolos Facultativos:</strong> Venda de crianças, prostituição e pornografia infantis; envolvimento de crianças em conflitos armados.</p>
+                        <div class="keyword-tag">criança</div>
+                        <div class="keyword-tag">direitos</div>
+                        <div class="keyword-tag">infância</div>
+                    </div>
+                    
+                    <div class="convention-card">
+                        <h3>Convenção sobre os Direitos das Pessoas com Deficiência</h3>
+                        <p>Promove inclusão e igualdade de direitos para pessoas com deficiência (bloco de constitucionalidade no Brasil).</p>
+                        <p><strong>Princípios:</strong> Respeito pela dignidade, não discriminação, participação e inclusão na sociedade, igualdade de oportunidades, acessibilidade.</p>
+                        <p><strong>Órgão de fiscalização:</strong> Comitê sobre os Direitos das Pessoas com Deficiência.</p>
+                        <div class="keyword-tag">deficiência</div>
+                        <div class="keyword-tag">inclusão</div>
+                        <div class="keyword-tag">acessibilidade</div>
+                    </div>
+                    
+                    <div class="convention-card">
+                        <h3>Convenção Internacional sobre a Proteção dos Direitos de Todos os Trabalhadores Migrantes e dos Membros das suas Famílias</h3>
+                        <p>Busca proteger direitos dos trabalhadores migrantes e seus familiares, independentemente de sua situação legal.</p>
+                        <p><strong>Direitos assegurados:</strong> Direito de deixar qualquer país, não ser submetido a tortura, direitos trabalhistas em igualdade de condições, direitos familiares, saúde, educação, segurança social.</p>
+                        <p><strong>Órgão de fiscalização:</strong> Comitê para a Proteção dos Direitos de Todos os Trabalhadores Migrantes.</p>
+                        <div class="keyword-tag">trabalhadores</div>
+                        <div class="keyword-tag">migrantes</div>
+                        <div class="keyword-tag">proteção</div>
+                    </div>
+                `
+            },
+            {
+                id: "direitos-especificos",
+                title: "DIREITOS HUMANOS E TEMAS ESPECÍFICOS",
+                content: `
+                    <div class="document-card">
+                        <h3>Direitos Humanos e Orientação Sexual</h3>
+                        <p><strong>Princípios de Yogyakarta:</strong> Detalham aplicação dos direitos humanos em relação à orientação sexual e identidade de gênero (não tem força de lei, mas serve como guia interpretativo).</p>
+                        <p><strong>Direitos assegurados:</strong> Alteração do nome social para pessoas transgênero, uso de banheiros e vestiários conforme identidade de gênero, proteção da dignidade de crianças intersexo, combate à discriminação contra pessoas LGBTQIA+ em privação de liberdade.</p>
+                        <p><strong>Outros instrumentos:</strong> Recomendação CM/Rec(2010)5 do Conselho da Europa; jurisprudência da Corte Interamericana de Direitos Humanos.</p>
+                        <div class="keyword-tag">orientação</div>
+                        <div class="keyword-tag">sexual</div>
+                        <div class="keyword-tag">LGBTQIA+</div>
+                        <div class="keyword-tag">Yogyakarta</div>
+                    </div>
+                    
+                    <div class="document-card">
+                        <h3>Direitos Humanos e Meio Ambiente</h3>
+                        <p>O meio ambiente é apresentado como direito fundamental de terceira dimensão, transcendendo direitos individuais e relacionando-se com a coletividade.</p>
+                        <p><strong>Declaração de Estocolmo (1972):</strong> Marco na proteção ambiental internacional, reconhece direito humano a meio ambiente saudável e produtivo.</p>
+                        <p><strong>Convenção sobre Diversidade Biológica:</strong> Foca na conservação da biodiversidade, uso sustentável e repartição justa de benefícios.</p>
+                        <p><strong>Carta Africana de Direitos Humanos e dos Povos:</strong> Assegura direito a ambiente satisfatório e desenvolvimento sustentável.</p>
+                        <p><strong>Relação com outros direitos:</strong> Direito à saúde (impacto da poluição), direito à moradia (ambiente seguro e saudável).</p>
+                        <div class="keyword-tag">meio ambiente</div>
+                        <div class="keyword-tag">terceira dimensão</div>
+                        <div class="keyword-tag">Estocolmo</div>
+                        <div class="keyword-tag">biodiversidade</div>
+                    </div>
+                    
+                    <div class="document-card">
+                        <h3>Direitos Humanos e Questão Indígena</h3>
+                        <p><strong>Direitos fundamentais:</strong> Autodeterminação, autonomia, proteção contra discriminação e assimilação forçada, preservação da cultura e identidade.</p>
+                        <p><strong>Direitos sobre terras indígenas:</strong> Importância para cultura e subsistência; terras são bens da União com características especiais:</p>
+                        <ul>
+                            <li><strong>Inalienabilidade:</strong> não podem ser vendidas</li>
+                            <li><strong>Indisponibilidade:</strong> não podem ser objeto de transação comercial</li>
+                            <li><strong>Imprescritibilidade:</strong> direito não se perde com o tempo</li>
+                        </ul>
+                        <div class="keyword-tag">indígena</div>
+                        <div class="keyword-tag">autodeterminação</div>
+                        <div class="keyword-tag">terras</div>
+                    </div>
+                    
+                    <div class="document-card">
+                        <h3>Estatuto de Roma (Tribunal Penal Internacional)</h3>
+                        <p>Cria o Tribunal Penal Internacional (TPI) para julgar indivíduos acusados de crimes graves contra a humanidade.</p>
+                        <p><strong>Crimes da competência:</strong> Genocídio, crimes de guerra, crimes contra a paz.</p>
+                        <p><strong>Princípio da complementariedade:</strong> TPI só atua se o Estado onde o crime ocorreu não puder ou não quiser julgar o caso.</p>
+                        <p><strong>Aplicabilidade no Brasil:</strong> Ratificado e incorporado ao ordenamento jurídico brasileiro.</p>
+                        <div class="keyword-tag">Estatuto de Roma</div>
+                        <div class="keyword-tag">TPI</div>
+                        <div class="keyword-tag">Tribunal Penal</div>
+                        <div class="keyword-tag">genocídio</div>
+                    </div>
+                    
+                    <div class="document-card">
+                        <h3>Convenção para a Prevenção e Repressão do Crime de Genocídio</h3>
+                        <p>Classifica o genocídio como crime <em>jus cogens</em> (norma imperativa de direito internacional).</p>
+                        <p><strong>Definição:</strong> Prática com intuito deliberado de destruir um grupo nacional, étnico, racial ou religioso.</p>
+                        <p><strong>Obrigações dos Estados:</strong> Prevenir e punir o genocídio.</p>
+                        <div class="keyword-tag">genocídio</div>
+                        <div class="keyword-tag">jus cogens</div>
+                        <div class="keyword-tag">crime</div>
+                    </div>
+                    
+                    <div class="document-card">
+                        <h3>Convenção Relativa ao Estatuto dos Refugiados</h3>
+                        <p>Define refugiado e estabelece seus direitos e deveres.</p>
+                        <p><strong>Proteção contra <em>refoulement</em>:</strong> Devolução forçada para país onde corre risco de perseguição.</p>
+                        <p><strong>Direitos assegurados:</strong> Liberdade de movimento, trabalho, educação, assistência social.</p>
+                        <div class="keyword-tag">refugiados</div>
+                        <div class="keyword-tag">refoulement</div>
+                        <div class="keyword-tag">proteção</div>
+                    </div>
+                `
+            },
+            {
+                id: "sistema-interamericano",
+                title: "SISTEMA INTERAMERICANO DE DIREITOS HUMANOS",
+                content: `
+                    <div class="system-card">
+                        <h3>Organização dos Estados Americanos (OEA)</h3>
+                        <p>Órgão central do sistema interamericano, estabelecido pela Carta da OEA em 1948.</p>
+                        <p><strong>Propósitos:</strong> Garantir paz e segurança, promover democracia representativa, prevenir conflitos, organizar ações solidárias em caso de violação a direitos humanos, promover direitos de segunda dimensão, erradicar pobreza.</p>
+                        <p><strong>Princípios:</strong> Respeito à soberania, boa-fé, solidariedade, solução pacífica de conflitos, cooperação econômica, proclamação de direitos fundamentais.</p>
+                        <div class="keyword-tag">OEA</div>
+                        <div class="keyword-tag">Organização</div>
+                        <div class="keyword-tag">Estados Americanos</div>
+                    </div>
+                    
+                    <div class="system-card">
+                        <h3>Estrutura do Sistema Interamericano</h3>
+                        
+                        <h4>Comissão Interamericana de Direitos Humanos (CIDH)</h4>
+                        <p>Órgão de natureza executiva, responsável por promover e proteger direitos humanos nas Américas.</p>
+                        <p><strong>Funções:</strong> Investigativa e consultiva, recebe denúncias, realiza audiências públicas, emite recomendações, encaminha casos à Corte.</p>
+                        
+                        <h4>Corte Interamericana de Direitos Humanos (Corte IDH)</h4>
+                        <p>Órgão de natureza jurisdicional, com sede em San José, Costa Rica.</p>
+                        <p><strong>Funções:</strong> Julga casos de violações, interpreta e aplica Convenção Americana, emite sentenças vinculativas, impõe medidas provisórias.</p>
+                        <div class="keyword-tag">CIDH</div>
+                        <div class="keyword-tag">Corte IDH</div>
+                        <div class="keyword-tag">San José</div>
+                    </div>
+                    
+                    <div class="document-card">
+                        <h3>Pacto de San José da Costa Rica (Convenção Americana sobre Direitos Humanos - 1969)</h3>
+                        <p>Principal documento do sistema interamericano, internalizado no Brasil pelo Decreto Legislativo nº 27/1992.</p>
+                        <p><strong>Direitos protegidos:</strong> Vida (desde a concepção), integridade pessoal (proibição de tortura), liberdade e segurança jurídica, liberdade de expressão, direitos políticos, honra e dignidade.</p>
+                        <p><strong>Pena de morte:</strong> Não foi abolida, mas tem restrições: não é aceita para delitos políticos, menores de 18 anos, maiores de 70 anos e mulheres grávidas.</p>
+                        <p><strong>Prisão por dívida:</strong> Vedada, exceto no caso de inadimplemento de obrigação alimentar.</p>
+                        <p><strong>Obrigações dos Estados:</strong> Adotar medidas legais e administrativas para garantir proteção dos direitos.</p>
+                        <div class="keyword-tag">San José</div>
+                        <div class="keyword-tag">Convenção Americana</div>
+                        <div class="keyword-tag">1969</div>
+                        <div class="keyword-tag">pacto</div>
+                    </div>
+                    
+                    <div class="document-card">
+                        <h3>Protocolo de San Salvador (1988)</h3>
+                        <p>Protocolo Adicional à Convenção Americana em Matéria de Direitos Econômicos, Sociais e Culturais.</p>
+                        <p><strong>Direitos protegidos:</strong> Trabalho digno, saúde, educação (ensino básico gratuito), previdência social, alimentação, meio ambiente sadio.</p>
+                        <p><strong>Mecanismos de fiscalização:</strong> Permite denúncias sobre violações, responsabilização e sanção de Estados.</p>
+                        <div class="keyword-tag">San Salvador</div>
+                        <div class="keyword-tag">protocolo</div>
+                        <div class="keyword-tag">direitos econômicos</div>
+                        <div class="keyword-tag">1988</div>
+                    </div>
+                    
+                    <div class="system-card">
+                        <h3>Petições Individuais no Sistema Interamericano</h3>
+                        <p><strong>Legitimados:</strong> Vítima de violação, grupo de pessoas, ONGs legalmente reconhecidas.</p>
+                        <p><strong>Requisitos de admissibilidade:</strong></p>
+                        <ol>
+                            <li>Esgotamento ou inexistência de recursos internos (ou recursos inefetivos)</li>
+                            <li>Apresentação no prazo de 6 meses da decisão interna insatisfatória</li>
+                            <li>Não haja litispendência internacional</li>
+                            <li>Identificação completa do peticionário (nome, nacionalidade, domicílio, assinatura)</li>
+                        </ol>
+                        <div class="keyword-tag">petições</div>
+                        <div class="keyword-tag">individuais</div>
+                        <div class="keyword-tag">admissibilidade</div>
+                        <div class="keyword-tag">recursos internos</div>
+                    </div>
+                    
+                    <div class="system-card">
+                        <h3>Sistemas Regionais de Direitos Humanos</h3>
+                        <p><strong>Sistema Europeu:</strong> Convenção Europeia de Direitos Humanos de 1950, com Corte Europeia de Direitos Humanos.</p>
+                        <p><strong>Sistema Africano:</strong> Carta Africana de Direitos Humanos e dos Povos de 1981, com Comissão e Corte Africanas.</p>
+                        <p><strong>Sistema Americano:</strong> Convenção Americana de Direitos Humanos de 1969, com CIDH e Corte IDH.</p>
+                        <p><strong>Relação:</strong> Sistemas globais e regionais convivem e atuam de forma complementar.</p>
+                        <div class="keyword-tag">regional</div>
+                        <div class="keyword-tag">europeu</div>
+                        <div class="keyword-tag">africano</div>
+                        <div class="keyword-tag">americano</div>
+                    </div>
+                `
+            }
+        ];
+
+        // Inicializar conteúdo
+        function initializeContent() {
+            const container = document.getElementById('contentContainer');
+            container.innerHTML = '';
+            
+            contentData.forEach(section => {
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = 'content-section';
+                sectionDiv.id = section.id;
+                sectionDiv.innerHTML = `
+                    <h2>${section.title}</h2>
+                    ${section.content}
+                `;
+                container.appendChild(sectionDiv);
+            });
+        }
+
+        // Função para destacar texto nas correspondências
+        function highlightText(text, searchTerm) {
+            if (!searchTerm) return text;
+            
+            const regex = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            return text.replace(regex, '<span class="highlight">$1</span>');
+        }
+
+        // Função para buscar conteúdo
+        function searchContent(searchTerm) {
+            const searchResults = document.getElementById('searchResults');
+            const container = document.getElementById('contentContainer');
+            
+            if (!searchTerm.trim()) {
+                searchResults.innerHTML = '';
+                initializeContent();
+                return;
+            }
+            
+            const results = [];
+            const searchTermLower = searchTerm.toLowerCase();
+            
+            // Pesquisar em cada seção
+            contentData.forEach(section => {
+                const sectionContent = section.title + ' ' + section.content;
+                const sectionContentLower = sectionContent.toLowerCase();
+                
+                if (sectionContentLower.includes(searchTermLower)) {
+                    results.push({
+                        section: section,
+                        content: sectionContent,
+                        matchCount: (sectionContentLower.match(new RegExp(searchTermLower, 'g')) || []).length
+                    });
+                }
+            });
+            
+            // Atualizar interface com resultados
+            if (results.length === 0) {
+                searchResults.innerHTML = `
+                    <div class="no-results">
+                        <h3>Nenhum resultado encontrado para "${searchTerm}"</h3>
+                        <p>Tente usar outras palavras-chave ou verifique a ortografia.</p>
+                        <button class="reset-search" onclick="resetSearch()">Mostrar todo o conteúdo</button>
+                    </div>
+                `;
+                container.innerHTML = '';
+            } else {
+                // Ordenar por número de correspondências
+                results.sort((a, b) => b.matchCount - a.matchCount);
+                
+                let totalMatches = results.reduce((sum, result) => sum + result.matchCount, 0);
+                
+                searchResults.innerHTML = `
+                    <div class="result-count">
+                        ${totalMatches} correspondência(s) encontrada(s) para "${searchTerm}" em ${results.length} seção(ões)
+                    </div>
+                    <button class="reset-search" onclick="resetSearch()">Mostrar todo o conteúdo</button>
+                `;
+                
+                // Mostrar apenas as seções com resultados
+                container.innerHTML = '';
+                
+                results.forEach(result => {
+                    const sectionDiv = document.createElement('div');
+                    sectionDiv.className = 'content-section';
+                    sectionDiv.id = result.section.id;
+                    
+                    // Destacar o termo de busca no conteúdo
+                    let highlightedContent = result.section.content;
+                    highlightedContent = highlightedContent.replace(
+                        new RegExp(`(${searchTerm})`, 'gi'),
+                        '<span class="highlight">$1</span>'
+                    );
+                    
+                    sectionDiv.innerHTML = `
+                        <h2>${result.section.title}</h2>
+                        ${highlightedContent}
+                        <div style="margin-top: 20px; font-size: 14px; color: #666;">
+                            <strong>${result.matchCount} correspondência(s) nesta seção</strong>
+                        </div>
+                    `;
+                    
+                    container.appendChild(sectionDiv);
+                });
+            }
+        }
+
+        // Função para resetar a busca
+        window.resetSearch = function() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchResults').innerHTML = '';
+            initializeContent();
+        }
+
+        // Event listener para o campo de busca
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.trim();
+            searchContent(searchTerm);
+        });
+
+        // Event listeners para tags de palavras-chave
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeContent();
+            
+            // Adicionar event listeners para tags de palavras-chave
+            document.querySelectorAll('.keyword-tag').forEach(tag => {
+                tag.addEventListener('click', function() {
+                    const keyword = this.getAttribute('data-keyword');
+                    document.getElementById('searchInput').value = keyword;
+                    searchContent(keyword);
+                    
+                    // Rolagem suave para o topo
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+        });
+
+        // Permitir busca com a tecla Enter
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchContent(this.value);
+            }
+        });
+    </script>
+</body>
+</html>
